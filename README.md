@@ -8,9 +8,11 @@ Custom ZMK firmware for a [KeebMaker Corne 42 LP](https://keebmaker.com/products
 ```
  ESC  |  Q  |  W  |  E  |  R  |  T  │  Y  |  U  |  I  |  O  |  P  | DEL
  GUI  |  A  |  S  |  D  |  F  |  G  │  H  |  J  |  K  |  L  |  ;  |  '
- SHF  |  Z  |  X  |  C  |  V  |  B  │  N  |  M  |  ,  |  .  |  /  | CTL
+ SHF  |  Z  |  X  |  C  |  V  |  B  │  N  |  M  |  ,  |  .  |  /  | SHF
                 CTL | LT1(Ent) | LT2(Spc) │ LT2(Bksp) | LT1(Tab) | CTL
 ```
+
+Right Shift is the outermost right pinky key on the bottom letter row, immediately right of `/`.
 
 ### Layer 1 — Navigation / Arrows
 ```
