@@ -41,12 +41,22 @@ RGB_T | HUE↓| HUE↑| BRI↓| BRI↑| EFF │     | PgDn| PgUp|     |     |
 
 ## Building
 
-Firmware is built automatically by GitHub Actions on every push. Download the `.uf2` artifacts from the [Actions tab](https://github.com/sjhatfield/zmk-config/actions).
+Firmware is built automatically by GitHub Actions on every push. From the [Actions tab](https://github.com/sjhatfield/zmk-config/actions), select the successful run for your branch and commit, download the **firmware** artifact, and unzip it.
+
+See [AGENTS.md](AGENTS.md) for the CLI workflow: commit/push, verify the matching build, download artifacts with `gh`, and flash from macOS.
 
 ## Flashing
 
-1. Double-press the reset button on a half → USB drive appears
-2. Drag the matching `.uf2` file onto it
-3. Repeat for the other half
+1. Connect the **left half** to your Mac with a **USB data cable**.
+2. Quickly press its reset button twice. A drive normally named **NICENANO** appears.
+3. Copy **`corne_left_oled_rgb.uf2`** onto that drive. It should unmount and reboot automatically.
+4. Connect the **right half**, double-tap reset, and copy **`corne_right_oled_rgb.uf2`** onto its NICENANO drive.
+5. Unplug USB and turn both halves on. Existing Bluetooth pairing should normally remain intact; test the changed keys.
+
+For terminal copying on macOS, use `cp -X` to avoid extended-attribute errors when the drive automatically disconnects. See the agent guide for dry-run and verification commands.
+
+If NICENANO does not appear, try a different **known data-capable cable** and a direct Mac USB port. A cable can power the keyboard without carrying data; this previously prevented flashing both halves.
+
+**Do NOT flash `settings_reset.uf2` during ordinary updates** — it clears saved settings, including pairing information.
 
 **Do NOT use a TRRS cable** with nice!nano controllers — the halves communicate over Bluetooth.
