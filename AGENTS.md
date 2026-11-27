@@ -9,6 +9,20 @@
 - This personal repository does not require Jira prefixes (owner-approved exception). Use descriptive commits on a feature branch. Never force-push or stage unrelated files.
 - A pushed feature branch is not automatically merged into `main`. State which branch was changed and do not imply otherwise.
 
+## Usage and power design decisions
+
+- Typical use: the left half (the central) stays wired to the laptop for lower latency. The right half runs on battery and is plugged in only when it runs low.
+- `CONFIG_ZMK_SLEEP=n` is intentional. The owner does not want to wait for wake-up. The OLED idles off on its own.
+- `CONFIG_BT_CTLR_TX_PWR_PLUS_8` was removed on branch `remove-tx-power-boost`. It was a generic tweak in the first commit, not a fix. The halves sit close to each other and the laptop. Restore it only if there are dropouts.
+- The keymap has no `&out` bindings, so ZMK uses its default: USB when the host has enumerated the device, otherwise Bluetooth. ZMK always falls back to the other transport, so `&out OUT_USB` cannot force wired-only. To guarantee wired-only, forget the keyboard in macOS Bluetooth settings.
+- When the Mac sleeps, it suspends USB and may cut port power. The left half then stops charging and falls back to Bluetooth.
+
+## Power switch and USB
+
+- Observed on the left half: it appears as `Corne_Oled_RGB` in `ioreg` only when its power switch is **off**. With the switch on, the Mac saw no USB device. The cause is unverified. Possibly the switch is wired so that the board runs from the battery and not USB.
+- With the switch off, the battery may not charge. This is unverified. Check the controller charge LED in each switch position before drawing conclusions about charging.
+- Before blaming the cable, try the power switch in the other position and then another cable.
+
 ## Edit, push, and build
 
 1. Inspect the working tree and preserve any existing changes. Make the smallest keymap change and update its README documentation.
@@ -79,7 +93,7 @@ Report build completion separately from flashing completion. Downloading firmwar
 
 For each half, left then right:
 
-1. Ask the user to connect that half by USB and quickly press its physical reset button twice. A volume normally named `NICENANO` should appear.
+1. Ask the user to connect that half by USB, with its power switch **off**, and quickly press its physical reset button twice. A volume normally named `NICENANO` should appear.
 2. Confirm the mounted bootloader:
 
    ```sh
@@ -128,5 +142,5 @@ ls /Volumes
 
 - If a bootloader disk exists but is not mounted, investigate its mount state.
 - If the running keyboard appears but no bootloader does, check reset timing and that the physical reset button is being pressed.
-- If neither the keyboard nor bootloader appears over USB, try a different known data-capable cable and Mac port, bypass hubs, and approve any macOS accessory prompt.
+- If neither the keyboard nor bootloader appears over USB, set the half's power switch to **off** first (see "Power switch and USB"). Then try a different known data-capable cable and Mac port, bypass hubs, and approve any macOS accessory prompt.
 - Trying the other half on the same cable helps isolate a shared connection issue. If neither half enumerates, prioritize the cable/port before firmware or pairing resets.
